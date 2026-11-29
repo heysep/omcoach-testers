@@ -223,6 +223,13 @@ jobs:
             ~/Library/Caches/CocoaPods
           key: npm-pods-ios-${{ hashFiles('**/package-lock.json') }}
           restore-keys: npm-pods-ios-
+      - name: fitbory login test — let the simulator reach the local test server (http://127.0.0.1)
+        if: inputs.source_repo == 'heysep/fitbory' && inputs.brief == 'briefs/fitbory-login.md'
+        run: |
+          P=src/app/ios/Runner/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" "$P" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true" "$P" 2>/dev/null \
+            || /usr/libexec/PlistBuddy -c "Set :NSAppTransportSecurity:NSAllowsLocalNetworking true" "$P"
       - name: Build Simulator .app (any framework, arm64, unsigned, log kept private)
         env:
           APP_DIR: ${{ inputs.source_repo != '' && format('src/{0}', inputs.app_dir) || inputs.app_dir }}
@@ -269,6 +276,27 @@ jobs:
         env: { ARTIFACT_PASSPHRASE: "${{ secrets.ARTIFACT_PASSPHRASE }}" }
         run: openssl enc -d -aes-256-cbc -pbkdf2 -in app.apk.enc -out app.apk -pass env:ARTIFACT_PASSPHRASE
       - run: pip install -q pillow && npm install -g --silent @anthropic-ai/claude-code
+
+      # fitbory 로그인 테스트(brief briefs/fitbory-login.md)만: 러너 안에 핏보리 테스트 서버 — 운영과 떨어진 SQLite, 진짜 모델은
+      # 구독 클로드 CLI(유료 API 키 없음), 시험 로그인. 앱은 --dart-define=API_BASE=local 로 여기에 붙는다(server/scripts/agent_test_server.sh)
+      - uses: actions/checkout@v4
+        if: inputs.source_repo == 'heysep/fitbory' && inputs.brief == 'briefs/fitbory-login.md'
+        with:
+          repository: heysep/fitbory
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.FITBORY_DEPLOY_KEY }}
+          path: fitsrc
+          persist-credentials: false
+          sparse-checkout: server
+      - uses: actions/setup-python@v5
+        if: inputs.source_repo == 'heysep/fitbory' && inputs.brief == 'briefs/fitbory-login.md'
+        with: { python-version: "3.12" }
+      - name: fitbory test server
+        if: inputs.source_repo == 'heysep/fitbory' && inputs.brief == 'briefs/fitbory-login.md'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CLI_LLM_TIMES: ${{ github.workspace }}/results/server-llm-times.jsonl
+        run: mkdir -p results && bash fitsrc/server/scripts/agent_test_server.sh 8000
 
       # The emulator resolves DNS through the host (-dns-server 127.0.0.1):
       # dnsmasq answers 0.0.0.0 for blocked hosts, iptables drops their real IPs.
@@ -414,6 +442,27 @@ jobs:
           brew install -q cameroncooke/axe/axe
           python3 -m pip install -q --break-system-packages pillow
           npm install -g --silent @anthropic-ai/claude-code
+
+      # fitbory 로그인 테스트(brief briefs/fitbory-login.md)만: 러너 안에 핏보리 테스트 서버 — 운영과 떨어진 SQLite, 진짜 모델은
+      # 구독 클로드 CLI(유료 API 키 없음), 시험 로그인. 앱은 --dart-define=API_BASE=local 로 여기에 붙는다(server/scripts/agent_test_server.sh)
+      - uses: actions/checkout@v4
+        if: inputs.source_repo == 'heysep/fitbory' && inputs.brief == 'briefs/fitbory-login.md'
+        with:
+          repository: heysep/fitbory
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.FITBORY_DEPLOY_KEY }}
+          path: fitsrc
+          persist-credentials: false
+          sparse-checkout: server
+      - uses: actions/setup-python@v5
+        if: inputs.source_repo == 'heysep/fitbory' && inputs.brief == 'briefs/fitbory-login.md'
+        with: { python-version: "3.12" }
+      - name: fitbory test server
+        if: inputs.source_repo == 'heysep/fitbory' && inputs.brief == 'briefs/fitbory-login.md'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CLI_LLM_TIMES: ${{ github.workspace }}/results/server-llm-times.jsonl
+        run: mkdir -p results && bash fitsrc/server/scripts/agent_test_server.sh 8000
 
       # The simulator uses the Mac's network: /etc/hosts + pf block the hosts.
       - name: Block analytics and ad hosts

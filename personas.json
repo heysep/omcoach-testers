@@ -239,11 +239,11 @@
     "id": "fb-ax-a",
     "platform": "android",
     "lens": "ax",
-    "profile": "Office worker, 63, Korean, weak eyesight: 200% font and increased contrast.",
-    "goal": "Do the fitbory brief's route at this text size and report every place where text, buttons or labels fail her.",
+    "profile": "Office worker, 35, Korean, asks the app before every event and compares its answer with what she would wear herself.",
+    "goal": "Judge the experience of getting answers: waiting, fit to date/place/weather/occasion, explanation, changing the answer, limits and errors.",
     "locale": "ko-KR",
     "geo": [37.5665, 126.978],
-    "device": {"name": "Pixel 7, Android 14, 200% font", "profile": "pixel_7", "android_api": 34, "font_scale": 2.0, "theme": "light", "increase_contrast": true}
+    "device": {"name": "Pixel 8, Android 15", "profile": "pixel_8", "android_api": 35, "font_scale": 1.0, "theme": "light"}
   },
   {
     "id": "fb-qa-i",
@@ -269,6 +269,26 @@
     "id": "fb-ax-i",
     "platform": "ios",
     "lens": "ax",
+    "profile": "Graduate student, 27, Korean, travels and goes to interviews; checks whether the AI answer really fits the day.",
+    "goal": "Judge the experience of getting answers: waiting, fit to date/place/weather/occasion, explanation, changing the answer, limits and errors.",
+    "locale": "ko-KR",
+    "geo": [37.5665, 126.978],
+    "device": {"simulator": "iPhone 16 Pro", "ios": 18, "text_size": "large", "theme": "light"}
+  },
+  {
+    "id": "fb-a11y-a",
+    "platform": "android",
+    "lens": "a11y",
+    "profile": "Office worker, 63, Korean, weak eyesight: 200% font and increased contrast.",
+    "goal": "Do the fitbory brief's route at this text size and report every place where text, buttons or labels fail her.",
+    "locale": "ko-KR",
+    "geo": [37.5665, 126.978],
+    "device": {"name": "Pixel 7, Android 14, 200% font", "profile": "pixel_7", "android_api": 34, "font_scale": 2.0, "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "fb-a11y-i",
+    "platform": "ios",
+    "lens": "a11y",
     "profile": "Retired civil servant, 67, Korean, largest accessibility text, increased contrast, reduced motion, dark mode.",
     "goal": "Do the fitbory brief's route at the largest text size and report every place where text, buttons or labels fail him.",
     "locale": "ko-KR",
