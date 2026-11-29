@@ -142,6 +142,7 @@ jobs:
           repository: ${{ inputs.source_repo }}
           ref: ${{ inputs.ref }}
           token: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}   # the secret only for a private app repo
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}   # omcoach: read-only deploy key on heysep/OmCoach (empty = token)
           path: src
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -163,6 +164,7 @@ jobs:
           BUILD_ARGS_SECRET: ${{ secrets.BUILD_ARGS }}
           ARTIFACT: ${{ inputs.apk_path }}
           FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
+          EXPO_PUBLIC_SOLVES_URL: "off"   # omcoach: test builds must not add to the live 'N people solved' count
         run: bash scripts/build/android.sh "$APP_DIR" "$FRAMEWORK"
       # Public: which source was built and the hash of the APK, nothing from inside it
       - name: What was built
@@ -203,6 +205,7 @@ jobs:
           repository: ${{ inputs.source_repo }}
           ref: ${{ inputs.ref }}
           token: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}   # the secret only for a private app repo
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}   # omcoach: read-only deploy key on heysep/OmCoach (empty = token)
           path: src
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -227,6 +230,7 @@ jobs:
           ARTIFACT: ${{ inputs.ios_app_path }}
           IOS_SCHEME: ${{ vars.IOS_SCHEME }}   # optional repo variable, for projects with several schemes
           FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
+          EXPO_PUBLIC_SOLVES_URL: "off"   # omcoach: test builds must not add to the live 'N people solved' count
         run: bash scripts/build/ios.sh "$APP_DIR" "$FRAMEWORK"
       - name: Encrypt .app
         env: { ARTIFACT_PASSPHRASE: "${{ secrets.ARTIFACT_PASSPHRASE }}" }
