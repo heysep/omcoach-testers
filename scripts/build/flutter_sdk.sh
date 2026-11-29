@@ -2,7 +2,7 @@
 # Sourced by the build scripts. Puts Flutter on PATH, in the version the app pins
 # with FVM (.fvmrc or .fvm/fvm_config.json in the app folder or a parent), else stable.
 flutter_sdk() {
-  local d=$PWD v="" f
+  local d=$PWD v="${FLUTTER_VERSION:-}" f   # FLUTTER_VERSION (repo variable) wins over .fvmrc and stable
   while [ -z "$v" ] && [ "$d" != / ]; do
     for f in "$d/.fvmrc" "$d/.fvm/fvm_config.json"; do
       [ -f "$f" ] && v=$(python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(d.get('flutter') or d.get('flutterSdkVersion') or '')" "$f" 2>/dev/null) && [ -n "$v" ] && break

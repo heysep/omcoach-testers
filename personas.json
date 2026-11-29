@@ -214,5 +214,65 @@
     "locale": "en-IN",
     "geo": [12.9716, 77.5946],
     "device": {"name": "Galaxy S24, Chrome (Chromium)", "emulate": "Galaxy S24", "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "fb-qa-a",
+    "platform": "android",
+    "lens": "qa",
+    "profile": "QA/QC tester, 31, Korean. Hunts bugs on purpose: double taps, back button mid-flow, relaunching, skipping steps, changing answers later.",
+    "goal": "Break the browse-mode (no sign-in) flows of the fitbory brief and report every bug with exact steps to reproduce.",
+    "locale": "ko-KR",
+    "geo": [37.5665, 126.978],
+    "device": {"name": "Pixel 7, Android 14", "profile": "pixel_7", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "fb-ux-a",
+    "platform": "android",
+    "lens": "uiux",
+    "profile": "Product designer, 34, Korean, dark mode everywhere. Judges whether the app feels familiar without any explanation.",
+    "goal": "Walk the fitbory brief's route and score each screen against the UI/UX rules of the brief.",
+    "locale": "ko-KR",
+    "geo": [37.5665, 126.978],
+    "device": {"name": "Pixel 8, Android 15", "profile": "pixel_8", "android_api": 35, "font_scale": 1.0, "theme": "dark"}
+  },
+  {
+    "id": "fb-ax-a",
+    "platform": "android",
+    "lens": "ax",
+    "profile": "Office worker, 63, Korean, weak eyesight: 200% font and increased contrast.",
+    "goal": "Do the fitbory brief's route at this text size and report every place where text, buttons or labels fail her.",
+    "locale": "ko-KR",
+    "geo": [37.5665, 126.978],
+    "device": {"name": "Pixel 7, Android 14, 200% font", "profile": "pixel_7", "android_api": 34, "font_scale": 2.0, "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "fb-qa-i",
+    "platform": "ios",
+    "lens": "qa",
+    "profile": "QA/QC tester, 28, Korean. Hunts bugs on purpose: double taps, swipe-back mid-flow, relaunching, skipping steps, changing answers later.",
+    "goal": "Break the browse-mode (no sign-in) flows of the fitbory brief and report every bug with exact steps to reproduce.",
+    "locale": "ko-KR",
+    "geo": [37.5665, 126.978],
+    "device": {"simulator": "iPhone 16", "ios": 18, "text_size": "large", "theme": "light"}
+  },
+  {
+    "id": "fb-ux-i",
+    "platform": "ios",
+    "lens": "uiux",
+    "profile": "UX researcher, 26, Korean, small phone. Judges whether the app feels familiar without any explanation.",
+    "goal": "Walk the fitbory brief's route on the smallest iPhone and score each screen against the UI/UX rules of the brief.",
+    "locale": "ko-KR",
+    "geo": [37.5665, 126.978],
+    "device": {"simulator": "iPhone SE (3rd generation)", "ios": 18, "text_size": "large", "theme": "light"}
+  },
+  {
+    "id": "fb-ax-i",
+    "platform": "ios",
+    "lens": "ax",
+    "profile": "Retired civil servant, 67, Korean, largest accessibility text, increased contrast, reduced motion, dark mode.",
+    "goal": "Do the fitbory brief's route at the largest text size and report every place where text, buttons or labels fail him.",
+    "locale": "ko-KR",
+    "geo": [37.5665, 126.978],
+    "device": {"simulator": "iPhone 16e", "ios": 18, "text_size": "accessibility-extra-extra-extra-large", "theme": "dark", "increase_contrast": true, "reduce_motion": true}
   }
 ]

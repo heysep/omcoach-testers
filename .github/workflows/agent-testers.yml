@@ -142,7 +142,7 @@ jobs:
           repository: ${{ inputs.source_repo }}
           ref: ${{ inputs.ref }}
           token: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}   # the secret only for a private app repo
-          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}   # omcoach: read-only deploy key on heysep/OmCoach (empty = token)
+          ssh-key: ${{ inputs.source_repo == 'heysep/fitbory' && secrets.FITBORY_DEPLOY_KEY || secrets.SOURCE_DEPLOY_KEY }}   # read-only deploy key per app repo: FITBORY_DEPLOY_KEY for heysep/fitbory, SOURCE_DEPLOY_KEY for heysep/OmCoach (empty = token)
           path: src
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -165,6 +165,7 @@ jobs:
           ARTIFACT: ${{ inputs.apk_path }}
           FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
           EXPO_PUBLIC_SOLVES_URL: "off"   # omcoach: test builds must not add to the live 'N people solved' count
+          FLUTTER_VERSION: ${{ vars.FLUTTER_VERSION }}   # pins Flutter when the app has no .fvmrc (fitbory: 3.32.8, same as its Codemagic and local builds)
         run: bash scripts/build/android.sh "$APP_DIR" "$FRAMEWORK"
       # Public: which source was built and the hash of the APK, nothing from inside it
       - name: What was built
@@ -205,7 +206,7 @@ jobs:
           repository: ${{ inputs.source_repo }}
           ref: ${{ inputs.ref }}
           token: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}   # the secret only for a private app repo
-          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}   # omcoach: read-only deploy key on heysep/OmCoach (empty = token)
+          ssh-key: ${{ inputs.source_repo == 'heysep/fitbory' && secrets.FITBORY_DEPLOY_KEY || secrets.SOURCE_DEPLOY_KEY }}   # read-only deploy key per app repo: FITBORY_DEPLOY_KEY for heysep/fitbory, SOURCE_DEPLOY_KEY for heysep/OmCoach (empty = token)
           path: src
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -231,6 +232,7 @@ jobs:
           IOS_SCHEME: ${{ vars.IOS_SCHEME }}   # optional repo variable, for projects with several schemes
           FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
           EXPO_PUBLIC_SOLVES_URL: "off"   # omcoach: test builds must not add to the live 'N people solved' count
+          FLUTTER_VERSION: ${{ vars.FLUTTER_VERSION }}   # pins Flutter when the app has no .fvmrc (fitbory: 3.32.8, same as its Codemagic and local builds)
         run: bash scripts/build/ios.sh "$APP_DIR" "$FRAMEWORK"
       - name: Encrypt .app
         env: { ARTIFACT_PASSPHRASE: "${{ secrets.ARTIFACT_PASSPHRASE }}" }
