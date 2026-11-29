@@ -21,6 +21,13 @@ using the weather. The UI is Korean. Write `report.md` in Korean (titles in
   missing.
 - Do not buy anything, do not change system settings, do not allow photo or
   camera access if asked (deny, and report how the app copes).
+- **Typing Korean:** on Android, `type.py` strips every non-ASCII letter, so Korean
+  arrives empty. Do not type Korean on Android: use a suggestion chip instead, and
+  note it once under limits (it is the tool, not the app). On iOS, type normally.
+- **Never stop early.** If a command is refused or asks for approval, do not ask
+  anyone and do not stop: skip that one step, note it under limits, and go on with
+  the route. Always end by writing `report.md` and `findings.json` — a run without
+  them is lost.
 
 ## Common route (every lens)
 
