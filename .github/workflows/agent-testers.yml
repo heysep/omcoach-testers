@@ -165,7 +165,7 @@ jobs:
           ARTIFACT: ${{ inputs.apk_path }}
           FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
           EXPO_PUBLIC_SOLVES_URL: "off"   # omcoach: test builds must not add to the live 'N people solved' count
-          EXPO_PUBLIC_ONLINE_URL: "off"   # omcoach: test builds must not create online accounts or ratings on the live server
+          EXPO_PUBLIC_ONLINE_URL: ${{ inputs.brief == 'briefs/omcoach-online.md' && 'wss://omok.43-200-167-197.sslip.io/play' || 'off' }}   # omcoach: off unless the online brief runs (agents delete their test account at the end)
           FLUTTER_VERSION: ${{ vars.FLUTTER_VERSION }}   # pins Flutter when the app has no .fvmrc (fitbory: 3.32.8, same as its Codemagic and local builds)
         run: bash scripts/build/android.sh "$APP_DIR" "$FRAMEWORK"
       # Public: which source was built and the hash of the APK, nothing from inside it
@@ -240,7 +240,7 @@ jobs:
           IOS_SCHEME: ${{ vars.IOS_SCHEME }}   # optional repo variable, for projects with several schemes
           FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
           EXPO_PUBLIC_SOLVES_URL: "off"   # omcoach: test builds must not add to the live 'N people solved' count
-          EXPO_PUBLIC_ONLINE_URL: "off"   # omcoach: test builds must not create online accounts or ratings on the live server
+          EXPO_PUBLIC_ONLINE_URL: ${{ inputs.brief == 'briefs/omcoach-online.md' && 'wss://omok.43-200-167-197.sslip.io/play' || 'off' }}   # omcoach: off unless the online brief runs (agents delete their test account at the end)
           FLUTTER_VERSION: ${{ vars.FLUTTER_VERSION }}   # pins Flutter when the app has no .fvmrc (fitbory: 3.32.8, same as its Codemagic and local builds)
         run: bash scripts/build/ios.sh "$APP_DIR" "$FRAMEWORK"
       - name: Encrypt .app
