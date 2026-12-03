@@ -626,5 +626,82 @@
       "increase_contrast": true,
       "reduce_motion": true
     }
+  },
+  {
+    "id": "vx-qa-a",
+    "platform": "android",
+    "lens": "qa",
+    "profile": "QA/QC tester, 31, Korean, buys TQQQ. Hunts bugs on purpose: double taps, back button mid-flow, relaunching, deleting and undoing, changing values later.",
+    "goal": "Break the flows of the vixalert brief (alerts, step alerts, paywall, history, signals, settings) and report every bug with exact steps to reproduce.",
+    "locale": "ko-KR",
+    "geo": [
+      37.5665,
+      126.978
+    ],
+    "device": {
+      "name": "Pixel 7, Android 14",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1.0,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "vx-qa-en-a",
+    "platform": "android",
+    "lens": "qa",
+    "profile": "QA tester, 29, US investor, English phone. Checks that every screen is in natural English and nothing Korean or developer text leaks.",
+    "goal": "Do the vixalert brief's route on an English phone and report every bug, untranslated or clipped text.",
+    "locale": "en-US",
+    "geo": [
+      40.7128,
+      -74.006
+    ],
+    "device": {
+      "name": "Pixel 7, Android 14, English",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1.0,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "vx-ux-a",
+    "platform": "android",
+    "lens": "uiux",
+    "profile": "Product designer, 34, Korean, dark mode everywhere, uses the Apple Stocks app daily. Judges whether the app feels familiar without explanation and whether the paid upgrade is clear but not pushy.",
+    "goal": "Walk the vixalert brief's route and score each screen against the UI/UX rules of the brief.",
+    "locale": "ko-KR",
+    "geo": [
+      37.5665,
+      126.978
+    ],
+    "device": {
+      "name": "Pixel 8, Android 15",
+      "profile": "pixel_8",
+      "android_api": 35,
+      "font_scale": 1.0,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "vx-a11y-a",
+    "platform": "android",
+    "lens": "a11y",
+    "profile": "Office worker, 61, Korean, weak eyesight: 200% font and increased contrast. Holds a little TQQQ and wants a single alert.",
+    "goal": "Do the vixalert brief's route at this text size and report every place where text, buttons or labels fail him.",
+    "locale": "ko-KR",
+    "geo": [
+      37.5665,
+      126.978
+    ],
+    "device": {
+      "name": "Pixel 7, Android 14, 200% font",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 2.0,
+      "theme": "light",
+      "increase_contrast": true
+    }
   }
 ]

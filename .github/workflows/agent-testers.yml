@@ -142,7 +142,7 @@ jobs:
           repository: ${{ inputs.source_repo }}
           ref: ${{ inputs.ref }}
           token: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}   # the secret only for a private app repo
-          ssh-key: ${{ inputs.source_repo == 'heysep/fitbory' && secrets.FITBORY_DEPLOY_KEY || secrets.SOURCE_DEPLOY_KEY }}   # read-only deploy key per app repo: FITBORY_DEPLOY_KEY for heysep/fitbory, SOURCE_DEPLOY_KEY for heysep/OmCoach (empty = token)
+          ssh-key: ${{ inputs.source_repo == 'heysep/fitbory' && secrets.FITBORY_DEPLOY_KEY || inputs.source_repo == 'heysep/vixalert' && secrets.VIXALERT_DEPLOY_KEY || secrets.SOURCE_DEPLOY_KEY }}   # read-only deploy key per app repo: FITBORY_DEPLOY_KEY for heysep/fitbory, SOURCE_DEPLOY_KEY for heysep/OmCoach, VIXALERT_DEPLOY_KEY for heysep/vixalert (empty = token)
           path: src
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -207,7 +207,7 @@ jobs:
           repository: ${{ inputs.source_repo }}
           ref: ${{ inputs.ref }}
           token: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}   # the secret only for a private app repo
-          ssh-key: ${{ inputs.source_repo == 'heysep/fitbory' && secrets.FITBORY_DEPLOY_KEY || secrets.SOURCE_DEPLOY_KEY }}   # read-only deploy key per app repo: FITBORY_DEPLOY_KEY for heysep/fitbory, SOURCE_DEPLOY_KEY for heysep/OmCoach (empty = token)
+          ssh-key: ${{ inputs.source_repo == 'heysep/fitbory' && secrets.FITBORY_DEPLOY_KEY || inputs.source_repo == 'heysep/vixalert' && secrets.VIXALERT_DEPLOY_KEY || secrets.SOURCE_DEPLOY_KEY }}   # read-only deploy key per app repo: FITBORY_DEPLOY_KEY for heysep/fitbory, SOURCE_DEPLOY_KEY for heysep/OmCoach, VIXALERT_DEPLOY_KEY for heysep/vixalert (empty = token)
           path: src
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -299,6 +299,30 @@ jobs:
         # setup-python 이 python3 를 바꾼다 — 에이전트 화면 도구(scripts/*/screen.py)가 쓰는 Pillow 를 이 python 에도 깐다
         # (2026-11-30 1차 실행: 이게 없어서 8대 중 7대가 「No module named PIL」로 화면을 못 봤다)
         run: python3 -m pip install -q pillow && mkdir -p results && bash fitsrc/server/scripts/agent_test_server.sh 8000
+
+      # vixalert: 러너 안에 vix-api 를 메모리 저장소로(DATABASE_URL=mem) — 운영 DB 에 시험 기기·알림이 안 생긴다.
+      # 푸시 키가 없어 발송도 없다. VIX 값은 CNBC·Cboe 에서 진짜로 받는다. 앱은 --dart-define=API_BASE=local(10.0.2.2:3004)
+      - uses: actions/checkout@v4
+        if: inputs.source_repo == 'heysep/vixalert'
+        with:
+          repository: heysep/vixalert
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.VIXALERT_DEPLOY_KEY }}
+          path: vxsrc
+          persist-credentials: false
+          sparse-checkout: server
+      - uses: actions/setup-go@v5
+        if: inputs.source_repo == 'heysep/vixalert'
+        with: { go-version: "1.23.x", cache: false }
+      - name: vixalert test server
+        if: inputs.source_repo == 'heysep/vixalert'
+        run: |
+          mkdir -p results
+          (cd vxsrc/server && go build -o "$RUNNER_TEMP/vix-api" .)
+          DATABASE_URL=mem PORT=3004 nohup "$RUNNER_TEMP/vix-api" > results/vix-api.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs http://127.0.0.1:3004/healthz >/dev/null 2>&1 && break; sleep 2; done
+          curl -s http://127.0.0.1:3004/healthz || true; echo
+          curl -fs http://127.0.0.1:3004/now >/dev/null && echo "vix-api /now ok" || echo "::warning::vix-api /now not ready yet"
 
       # The emulator resolves DNS through the host (-dns-server 127.0.0.1):
       # dnsmasq answers 0.0.0.0 for blocked hosts, iptables drops their real IPs.
